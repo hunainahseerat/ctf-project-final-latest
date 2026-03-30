@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 2 - Crypto</title>
+    <!-- Google Fonts for Cyber/Tech look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/auth.js"></script>
+    <script src="js/navbar.js"></script>
+</head>
+
+<body>
+
+    <div class="main-container">
+        <!-- LEFT PANEL: Task List -->
+        <div class="panel left-panel">
+            <div class="header-section">
+                <h1>CYBER_INTEL // OPERATION_BLACKOUT</h1>
+                <div class="room-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <span id="progress-text">0/5 COMPLETED</span>
+                </div>
+            </div>
+
+            <!-- Task 1 -->
+            <div class="task-card-premium" id="task-1">
+                <div class="task-header-premium" onclick="toggleTask('task-1')">
+                    <h3>Task 1: Level Briefing</h3>
+                    <span class="status-icon pending"></span>
+                </div>
+                <div class="task-content-premium">
+                    <p class="story-text">
+                        <strong>AGENT:</strong> You are part of the Cyber Threat Intelligence unit.
+                        We intercepted suspicious outbound traffic from a compromised server.
+                        A single encrypted payload was recovered (`message.enc`).
+                        The attacker used multiple methods to obfuscate the data.
+                    </p>
+                    <div class="question-box">
+                        <label>1. Decrypt the payload in `message.enc` and find the flag.</label>
+                        <div class="input-group">
+                            <input type="text" id="flag-1" placeholder="CTF{...}">
+                            <button onclick="submitFlag(1)">SUBMIT</button>
+                        </div>
+                        <p id="result-1" class="result-msg"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 2 -->
+            <div class="task-card-premium" id="task-2">
+                <div class="task-header-premium" onclick="toggleTask('task-2')">
+                    <h3>Task 2: Hidden Credentials</h3>
+                    <span class="status-icon pending"></span>
+                </div>
+                <div class="task-content-premium" style="display:none;">
+                    <p class="story-text">
+                        We found a file named `credentials.hex` in the directory. It seems to be encoded in Hexadecimal.
+                        Decode it to reveal the hidden flag.
+                    </p>
+                    <div class="question-box">
+                        <label>2. What is the decoded flag from `credentials.hex`?</label>
+                        <div class="input-group">
+                            <input type="text" id="flag-2" placeholder="CTF{...}">
+                            <button onclick="submitFlag(2)">SUBMIT</button>
+                        </div>
+                        <p id="result-2" class="result-msg"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 3 -->
+            <div class="task-card-premium" id="task-3">
+                <div class="task-header-premium" onclick="toggleTask('task-3')">
+                    <h3>Task 3: System Logs</h3>
+                    <span class="status-icon pending"></span>
+                </div>
+                <div class="task-content-premium" style="display:none;">
+                    <p class="story-text">
+                        The `syslog.txt` file contains some rotated text. It looks like a classic Caesarian shift
+                        (ROT13).
+                        Can you read the logs?
+                    </p>
+                    <div class="question-box">
+                        <label>3. Decrypt the log entry in `syslog.txt`.</label>
+                        <div class="input-group">
+                            <input type="text" id="flag-3" placeholder="CTF{...}">
+                            <button onclick="submitFlag(3)">SUBMIT</button>
+                        </div>
+                        <p id="result-3" class="result-msg"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 4 -->
+            <div class="task-card-premium" id="task-4">
+                <div class="task-header-premium" onclick="toggleTask('task-4')">
+                    <h3>Task 4: Binary Data</h3>
+                    <span class="status-icon pending"></span>
+                </div>
+                <div class="task-content-premium" style="display:none;">
+                    <p class="story-text">
+                        A binary dump was found in `binary.bin`. Convert the 0s and 1s to ASCII text to retrieve the
+                        flag.
+                    </p>
+                    <div class="question-box">
+                        <label>4. Decode the binary string.</label>
+                        <div class="input-group">
+                            <input type="text" id="flag-4" placeholder="CTF{...}">
+                            <button onclick="submitFlag(4)">SUBMIT</button>
+                        </div>
+                        <p id="result-4" class="result-msg"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 5 -->
+            <div class="task-card-premium" id="task-5">
+                <div class="task-header-premium" onclick="toggleTask('task-5')">
+                    <h3>Task 5: Root Access</h3>
+                    <span class="status-icon pending"></span>
+                </div>
+                <div class="task-content-premium" style="display:none;">
+                    <p class="story-text">
+                        There is a hidden file in the system. Use your knowledge of `ls` flags to find it.
+                        The root key is inside.
+                    </p>
+                    <div class="question-box">
+                        <label>5. Find the hidden file and read its content.</label>
+                        <div class="input-group">
+                            <input type="text" id="flag-5" placeholder="CTF{...}">
+                            <button onclick="submitFlag(5)">SUBMIT</button>
+                        </div>
+                        <p id="result-5" class="result-msg"></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="resizer" id="dragMe"></div>
+
+        <!-- RIGHT PANEL: Terminal & Hints -->
+        <div class="panel right-panel" id="rightPanel">
+            <div class="terminal-premium">
+                <div class="terminal-header">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">root@ctf-box:~</span>
+                </div>
+                <div class="terminal-body" id="terminal-output">
+                    <div class="intro-text">
+                        Welcome to CTF-OS v2.0 <br>
+                        Type <span class="cmd-highlight">help</span> to see available commands.<br>
+                        Files in current directory: <span class="file-highlight">message.enc</span>, <span
+                            class="file-highlight">notes.txt</span><br>
+                        ---------------------------------------------------
+                    </div>
+                    <!-- Output line example -->
+                    <!-- <div class="line"><span class="prompt">root@ctf:~#</span> <span class="cmd">ls</span></div> -->
+                </div>
+                <div class="terminal-input-line">
+                    <span class="prompt">root@ctf:~#</span>
+                    <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" autofocus>
+                </div>
+            </div>
+
+            <div class="hints-box">
+                <h3><i class="icon">💡</i> Intelligence Feed</h3>
+                <p class="hint-text">Incoming transmission: "The data seems to be base64 encoded, but there's a
+                    pattern..."</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h1>LEVEL COMPLETE</h1>
+            <p>Cryptanalysis Module: 100% Decrypted</p>
+            <p style="color: var(--primary); margin-top: 10px;">Level 1 Clearance Granted</p>
+            <button onclick="window.location.href='SecurityLevels.html'" style="margin-top: 20px;">RETURN TO
+                LEVELS</button>
+        </div>
+    </div>
+
+    <script src="js/levels.js"></script>
+    <script src="js/crypto.js"></script>
+</body>
+
+</html>

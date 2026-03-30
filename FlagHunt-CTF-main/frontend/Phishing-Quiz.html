@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Quiz - FlagHunt</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/auth.js"></script>
+    <script src="js/navbar.js"></script>
+</head>
+
+<body>
+    <div class="auth-container" id="studentForm">
+        <div class="auth-box">
+            <h2>Enter Your Information</h2>
+            <div class="form-group">
+                <input type="text" id="studentName" class="form-control-cyber" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+                <input type="number" id="studentAge" class="form-control-cyber" placeholder="Age" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="studentCity" class="form-control-cyber" placeholder="City" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="studentEmail" class="form-control-cyber" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="studentInstitute" class="form-control-cyber" placeholder="Institute (Optional)">
+            </div>
+            <div style="display:flex; gap:8px; margin-top:20px;">
+                <button onclick="startQuiz()" class="cyber-btn-primary" style="flex:1">Start Quiz</button>
+            </div>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:15px; text-align: center;">
+                If this email has been used before, the form will auto-fill with saved info.
+            </p>
+        </div>
+    </div>
+    <!-- ==== QUIZ BOX ==== -->
+    <div class="exercise-container quiz-box" id="quizBox" style="display:none; margin-top: 50px;">
+        <div id="quizContent">
+            <h2>Phishing Quiz</h2>
+            <div class="question-text" id="questionText"></div>
+            <div class="option-list" id="options"></div>
+            <button id="nextBtn" class="cyber-btn-primary" onclick="nextQuestion()"
+                style="margin-top: 20px;">Next</button>
+        </div>
+    </div>
+    <!-- libs -->
+    <script src="js/levels.js"></script>
+    <script>
+        /* ====== localStorage keys and helpers ====== */
+        const STORAGE_KEY = 'phishingQuizResults_v1';
+        const CURRENT_KEY = 'phishingQuizCurrent_v1';
+        function readResults() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch (e) { return []; }
+        }
+        function saveResults(arr) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(arr || []));
+        }
+        /* ==== STUDENT INFO & START QUIZ ==== */
+        let studentInfo = {};
+        function startQuiz() {
+            const name = document.getElementById("studentName").value.trim();
+            const age = document.getElementById("studentAge").value.trim();
+            const city = document.getElementById("studentCity").value.trim();
+            const email = document.getElementById("studentEmail").value.trim();
+            const institute = document.getElementById("studentInstitute").value.trim();
+            if (!name || !age || !city || !email) { alert("Fill all required fields!"); return; }
+            studentInfo = { name, age, city, email, institute };
+            localStorage.setItem(CURRENT_KEY, JSON.stringify(studentInfo));
+            document.getElementById("studentForm").style.display = "none";
+            document.getElementById("quizBox").style.display = "block";
+            loadQuestion();
+        }
+        /* autofill if email exists */
+        document.getElementById('studentEmail').addEventListener('blur', function () {
+            const email = this.value.trim();
+            if (!email) return;
+            const all = readResults();
+            for (let i = all.length - 1; i >= 0; i--) {
+                if (all[i].email === email) {
+                    document.getElementById('studentName').value = all[i].name || '';
+                    document.getElementById('studentAge').value = all[i].age || '';
+                    document.getElementById('studentCity').value = all[i].city || '';
+                    document.getElementById('studentInstitute').value = all[i].institute || '';
+                    break;
+                }
+            }
+        });
+        /* ==== QUIZ DATA - MIXED ANSWERS ==== */
+        const questions = [
+            { q: "What is phishing?", o: ["A fishing technique", "A network tool", "A type of cyber attack", "An antivirus"], a: 2 },
+            { q: "Phishing emails usually:", o: ["Contain fish recipes", "Always have attachments", "Ask for personal info", "None"], a: 2 },
+            { q: "Suspicious link signs include:", o: ["HTTPS", "Known domain", "Misspelled URL", "Logo only"], a: 2 },
+            { q: "Phishing attacks target:", o: ["None", "Individuals", "Organizations", "Both"], a: 3 },
+            { q: "A common phishing trick is:", o: ["System update", "Fake login pages", "Software patch", "Rebooting"], a: 1 },
+            { q: "Verify sender by:", o: ["Opening attachment", "Ignoring", "Forwarding", "Checking email address"], a: 3 },
+            { q: "Never click links in:", o: ["Trusted sites", "Suspicious emails", "Official apps", "Bank portal"], a: 1 },
+            { q: "Phishing can happen on:", o: ["Email", "SMS", "Social Media", "All of the above"], a: 3 },
+            { q: "A safe action if unsure is:", o: ["Click link", "Open attachment", "Reply email", "Type URL manually"], a: 3 },
+            { q: "Signs of phishing include:", o: ["Friendly greeting", "Known contact", "Signature", "Urgency or threat"], a: 3 },
+            { q: "Suspicious attachments can:", o: ["Clean system", "Speed up PC", "Encrypt files safely", "Install malware"], a: 3 },
+            { q: "Phishing emails often have:", o: ["Professional language", "Company logo", "Valid URL", "Poor grammar"], a: 3 },
+            { q: "Hovering over a link shows:", o: ["Nothing", "Email sender", "Random icon", "Real destination URL"], a: 3 },
+            { q: "Always use this to stay safe:", o: ["Open unknown links", "Share password", "Ignore updates", "Anti-phishing tools"], a: 3 },
+            { q: "Report phishing to:", o: ["Friends", "Social media", "Ignore", "IT or platform"], a: 3 }
+        ];
+        let index = 0, score = 0;
+        function loadQuestion() {
+            const q = questions[index];
+            document.getElementById("questionText").innerText = q.q;
+            document.getElementById("options").innerHTML = q.o.map((x, i) =>
+                `<label class="option-item"><input type='radio' name='opt' value='${i}'> ${x}</label>`
+            ).join("");
+            document.getElementById("nextBtn").disabled = true;
+            const radios = document.querySelectorAll("input[name='opt']");
+            radios.forEach(radio => radio.addEventListener('change', () => {
+                document.getElementById("nextBtn").disabled = false;
+            }));
+        }
+        function nextQuestion() {
+            let selected = document.querySelector("input[name='opt']:checked");
+            if (!selected) return alert("Please select an option!");
+            if (selected.value == questions[index].a) score++;
+            index++;
+            if (index < questions.length) loadQuestion();
+            else showResult();
+        }
+        function showResult() {
+            let percent = Math.round((score / questions.length) * 100);
+
+            // Save result
+            saveStudentResult(percent);
+
+            // Check if passed (60% or higher)
+            if (percent >= 60) {
+                // Mark quiz as complete
+                levelManager.completeQuiz('phishing', percent);
+
+                // Show completion modal with auto-navigation
+                levelManager.showCompletionModal('phishing', percent);
+            } else {
+                // Show fail message
+                alert(`You scored ${percent}%. You need at least 60% to pass. Please try again!`);
+                window.location.reload();
+            }
+        }
+        function saveStudentResult(percent) {
+            if (!studentInfo || !studentInfo.email) {
+                const cur = localStorage.getItem(CURRENT_KEY);
+                if (cur) studentInfo = JSON.parse(cur);
+            }
+            const now = new Date();
+            const entry = {
+                id: 'R' + Math.floor(100000 + Math.random() * 900000),
+                name: studentInfo.name || '—',
+                age: studentInfo.age || '',
+                city: studentInfo.city || '',
+                email: studentInfo.email || '',
+                institute: studentInfo.institute || '',
+                score: percent,
+                date: now.toISOString()
+            };
+            const arr = readResults();
+            arr.push(entry);
+            saveResults(arr);
+        }
+    </script>
+</body>
+
+</html>

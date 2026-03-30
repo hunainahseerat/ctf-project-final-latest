@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice - FlagHunt</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/theme.css">`n
+    <script src="js/auth.js"></script>`n
+    <script src="js/navbar.js"></script>`n
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div style="display: flex; align-items: center;">
+            <a href="CyberSecurity Awareness.html" class="nav-brand">
+                <i class="fas fa-flag-checkered"></i>
+                FlagHunt
+            </a>
+            <div class="nav-links">
+                <a href="Dashboard.html" class="nav-item">
+                    <i class="fas fa-chart-line nav-icon"></i>
+                    Dashboard
+                </a>
+                <div class="dropdown">
+                    <a href="Awareness.html" class="nav-item">
+                        <i class="fas fa-book-open nav-icon"></i>
+                        Learn <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Awareness.html">Awareness</a>
+                        <a href="Guides.html">Guides</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="SecurityLevels.html" class="nav-item active">
+                        <i class="fas fa-crosshairs nav-icon"></i>
+                        Practice <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="SecurityLevels.html#level-1">Beginner</a>
+                        <a href="SecurityLevels.html#level-2">Intermediate</a>
+                        <a href="SecurityLevels.html#level-3">Advanced</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="access-machines-btn">
+                <span class="status-dot"></span>
+                Access Machines
+            </button>
+            <i class="fas fa-search search-icon"></i>
+            <div class="notification-wrapper">
+                <i class="fas fa-bell notification-icon"></i>
+                <span class="notification-badge">0</span>
+            </div>
+            <a href="#" class="premium-btn">Go Premium</a>
+            <div class="streak-count">0 <i class="fas fa-fire"></i></div>
+            <div class="user-profile-menu"></div>
+        </div>
+    </header>
+    <canvas id="binaryCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></canvas>
+
+    <div class="container" style="padding-top: 100px; padding-bottom: 100px;">
+
+        <!-- My Learning Header -->
+        <div class="my-learning-header">
+            <h1 style="margin: 0; font-size: 28px;">My Learning Path</h1>
+            <div class="learning-tabs">
+                <a href="#" class="learning-tab active"><i class="fas fa-book-open"></i> Current</a>
+                <a href="#" class="learning-tab"><i class="fas fa-history"></i> Recent</a>
+                <a href="#" class="learning-tab"><i class="fas fa-bookmark"></i> Saved</a>
+            </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="module-banner">
+            <div class="module-banner-text">
+                <div style="color: var(--success); font-weight: bold; text-transform: uppercase;">In Progress</div>
+                <h2>Full Cybersecurity Mastery Path</h2>
+            </div>
+            <div class="module-banner-icon"></div>
+        </div>
+
+        <!-- Isometric Path Section -->
+        <div class="learning-path-container">
+            <div class="path-line"></div>
+
+            <!-- BEGINNER SECTION -->
+            <div
+                style="width: 100%; text-align: center; margin-bottom: 20px; color: var(--success); font-weight: bold; font-size: 1.2rem; letter-spacing: 2px;">
+                <i class="fas fa-chevron-down"></i> LEVEL 1: BEGINNER <i class="fas fa-chevron-down"></i>
+            </div>
+
+            <div id="cert-beginner" class="certificate-unlock"
+                style="display:none; text-align:center; margin-bottom:40px;">
+                <button class="cyber-btn-primary" onclick="claimCertificate(1)">
+                    <i class="fas fa-certificate"></i> CLAIM BEGINNER CERTIFICATE
+                </button>
+            </div>
+
+            <!-- 1. Phishing -->
+            <div class="islet-container" data-level="1" data-quiz="phishing"
+                onclick="handleIsletClick(this, 'Phishing-Quiz.html')">
+                <div class="islet-label">
+                    <h3>Phishing Awareness</h3>
+                    <p>Identitfy and avoid deceptive email scams and social engineering.</p>
+                </div>
+                <div class="islet-platform" style="border-color: var(--success);">
+                    <div class="islet-content">
+                        <i class="fas fa-fish islet-icon" style="color: var(--success);"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Malware Detection -->
+            <div class="islet-container" data-level="1" data-quiz="malware"
+                onclick="handleIsletClick(this, 'Malware-Quiz.html')">
+                <div class="islet-label">
+                    <h3>Malware Detection</h3>
+                    <p>Learn to spot malicious software and protect your endpoint.</p>
+                </div>
+                <div class="islet-platform" style="border-color: var(--success);">
+                    <div class="islet-content">
+                        <i class="fas fa-virus islet-icon" style="color: var(--success);"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Password Security -->
+            <div class="islet-container" data-level="1" data-quiz="passwords"
+                onclick="handleIsletClick(this, 'StrongPassword-Quiz.html')">
+                <div class="islet-label">
+                    <h3>Password Security</h3>
+                    <p>Master the art of creating unhackable credentials.</p>
+                </div>
+                <div class="islet-platform" style="border-color: var(--success);">
+                    <div class="islet-content">
+                        <i class="fas fa-key islet-icon" style="color: var(--success);"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERMEDIATE SECTION -->
+            <div id="section-intermediate" style="grid-column: 1 / -1; display: contents;">
+                <div
+                    style="width: 100%; text-align: center; margin-top: 60px; margin-bottom: 20px; color: var(--accent); font-weight: bold; font-size: 1.2rem; letter-spacing: 2px; grid-column: 1 / -1;">
+                    <i class="fas fa-chevron-down"></i> LEVEL 2: INTERMEDIATE <i class="fas fa-chevron-down"></i>
+                </div>
+
+                <div id="cert-intermediate" class="certificate-unlock"
+                    style="display:none; text-align:center; margin-bottom:40px; grid-column: 1 / -1;">
+                    <button class="cyber-btn-primary" onclick="claimCertificate(2)">
+                        <i class="fas fa-certificate"></i> CLAIM INTERMEDIATE CERTIFICATE
+                    </button>
+                </div>
+
+                <!-- 4. Web Basics -->
+                <div class="islet-container" data-level="2" data-quiz="webbasics"
+                    onclick="handleIsletClick(this, 'WebBasics.html')">
+                    <div class="islet-label">
+                        <h3>Web Basics</h3>
+                        <p>Understand how the web works before you learn to hack it.</p>
+                    </div>
+                    <div class="islet-platform" style="border-color: var(--accent);">
+                        <div class="islet-content">
+                            <i class="fas fa-globe islet-icon" style="color: var(--accent);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Crypto Challenges -->
+                <div class="islet-container" data-level="2" data-quiz="crypto"
+                    onclick="handleIsletClick(this, 'crypto.html')">
+                    <div class="islet-label">
+                        <h3>Crypto Challenges</h3>
+                        <p>Deep dive into encryption, hashing, and digital secrets.</p>
+                    </div>
+                    <div class="islet-platform" style="border-color: var(--accent);">
+                        <div class="islet-content">
+                            <i class="fas fa-lock islet-icon" style="color: var(--accent);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. HTML Challenges -->
+                <div class="islet-container" data-level="2" data-quiz="html"
+                    onclick="handleIsletClick(this, 'html-level.html')">
+                    <div class="islet-label">
+                        <h3>HTML Challenges</h3>
+                        <p>Identify vulnerabilities in web structure and code.</p>
+                    </div>
+                    <div class="islet-platform" style="border-color: var(--accent);">
+                        <div class="islet-content">
+                            <i class="fab fa-html5 islet-icon" style="color: var(--accent);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADVANCED SECTION -->
+            <div id="section-advanced" style="grid-column: 1 / -1; display: contents;">
+                <div
+                    style="width: 100%; text-align: center; margin-top: 60px; margin-bottom: 20px; color: var(--danger); font-weight: bold; font-size: 1.2rem; letter-spacing: 2px; grid-column: 1 / -1;">
+                    <i class="fas fa-chevron-down"></i> LEVEL 3: ADVANCED <i class="fas fa-chevron-down"></i>
+                </div>
+
+                <div id="cert-advanced" class="certificate-unlock"
+                    style="display:none; text-align:center; margin-bottom:40px; grid-column: 1 / -1;">
+                    <button class="cyber-btn-primary" onclick="claimCertificate(3)">
+                        <i class="fas fa-certificate"></i> CLAIM ADVANCED CERTIFICATE
+                    </button>
+                </div>
+
+                <!-- 7. Malware Analysis -->
+                <div class="islet-container" data-level="3" data-quiz="malware_adv"
+                    onclick="handleIsletClick(this, 'Malware Level.html')">
+                    <div class="islet-label">
+                        <h3>Malware Analysis</h3>
+                        <p>Reverse engineer complex threats and understand their behavior.</p>
+                    </div>
+                    <div class="islet-platform" style="border-color: var(--danger);">
+                        <div class="islet-content">
+                            <i class="fas fa-bug islet-icon" style="color: var(--danger);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Binary Exploitation -->
+                <div class="islet-container" data-level="3" data-quiz="binary"
+                    onclick="handleIsletClick(this, 'BinaryExploitation level.html')">
+                    <div class="islet-label">
+                        <h3>Binary Exploitation</h3>
+                        <p>Go low-level and exploit memory vulnerabilities.</p>
+                    </div>
+                    <div class="islet-platform" style="border-color: var(--danger);">
+                        <div class="islet-content">
+                            <i class="fas fa-terminal islet-icon" style="color: var(--danger);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Digital Forensics -->
+                <div class="islet-container" data-level="3" data-quiz="forensics"
+                    onclick="handleIsletClick(this, 'DigitalForencis level.html')">
+                    <div class="islet-label">
+                        <h3>Digital Forensics</h3>
+                        <p>Investigate digital evidence and reconstruct security incidents.</p>
+                    </div>
+                    <div class="islet-platform" style="border-color: var(--danger);">
+                        <div class="islet-content">
+                            <i class="fas fa-search islet-icon" style="color: var(--danger);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Linux Fundamentals -->
+                <div class="islet-container" data-level="3" data-quiz="linux"
+                    onclick="handleIsletClick(this, 'Linux level.html')">
+                    <div class="islet-label">
+                        <h3>Linux Fundamentals</h3>
+                        <p>Master the hacker's OS and command line interface.</p>
+                    </div>
+                    <div class="islet-platform" style="border-color: var(--danger);">
+                        <div class="islet-content">
+                            <i class="fab fa-linux islet-icon" style="color: var(--danger);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Network Security -->
+                <div class="islet-container" data-level="3" data-quiz="network"
+                    onclick="handleIsletClick(this, 'Network Security.html')">
+                    <div class="islet-label">
+                        <h3>Network Security</h3>
+                        <p>Analyze traffic, sniff packets, and secure network perimeters.</p>
+                    </div>
+                    <div class="islet-platform" style="border-color: var(--danger);">
+                        <div class="islet-content">
+                            <i class="fas fa-network-wired islet-icon" style="color: var(--danger);"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/matrix-bg.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/local-app.js"></script>
+    <script src="js/levels.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            applyLevelLocking();
+            refreshPracticeUI();
+        });
+
+        function applyLevelLocking() {
+            // Locking logic removed as per user request to restore original structural freedom
+        }
+
+        function refreshPracticeUI() {
+            const progress = levelManager.getProgress();
+            const completedLevels = progress.completedLevels || [];
+
+            document.querySelectorAll('.islet-container').forEach(islet => {
+                const platform = islet.querySelector('.islet-platform');
+                const label = islet.querySelector('.islet-label');
+
+                // All levels unlocked as per original structure
+                platform.classList.remove('locked');
+                label.classList.remove('locked');
+                islet.removeAttribute('disabled');
+            });
+
+            // Show Certificate Buttons
+            if (completedLevels.includes(1)) document.getElementById('cert-beginner').style.display = 'block';
+            if (completedLevels.includes(2)) document.getElementById('cert-intermediate').style.display = 'block';
+            if (completedLevels.includes(3)) document.getElementById('cert-advanced').style.display = 'block';
+        }
+
+        function handleIsletClick(element, url) {
+            if (element.hasAttribute('disabled')) {
+                alert('ACCESS DENIED: Complete the previous module to unlock this target.');
+                return;
+            }
+            window.location.href = url;
+        }
+
+        function claimCertificate(levelNum) {
+            const tiers = { 1: 'BEGINNER', 2: 'INTERMEDIATE', 3: 'ADVANCED' };
+            const tier = tiers[levelNum];
+            const userName = (APP_STATE.currentUser ? APP_STATE.currentUser.name : 'AGENT').toUpperCase();
+
+            const certHtml = `
+                <div id="certModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; z-index: 10000; background: rgba(0,0,0,0.9);">
+                    <div style="background: #0a0a0b; width: 800px; padding: 2px; border: 1px solid var(--primary); box-shadow: 0 0 50px var(--primary-glow); position: relative; font-family: 'Orbitron', sans-serif; color: #fff;">
+                        <div style="border: 1px solid rgba(0, 245, 255, 0.3); padding: 40px; background: linear-gradient(135deg, rgba(10,10,11,1) 0%, rgba(20,20,25,1) 100%);">
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px;">
+                                <div style="text-align: left;">
+                                    <div style="color: var(--primary); font-size: 12px; letter-spacing: 4px;">OFFICIAL_VALIDATION</div>
+                                    <div style="font-size: 10px; color: var(--text-muted); margin-top: 5px;">REF_ID: FH-CERT-${Math.random().toString(36).substr(2, 9).toUpperCase()}</div>
+                                </div>
+                                <i class="fas fa-flag-checkered" style="font-size: 40px; color: var(--primary); filter: drop-shadow(0 0 10px var(--primary-glow));"></i>
+                            </div>
+
+                            <h1 style="font-size: 38px; margin: 0; color: #fff; letter-spacing: 3px; text-transform: uppercase; text-align: center; font-weight: 700;">Certificate of Mastery</h1>
+                            <p style="text-align: center; color: var(--primary); font-size: 14px; margin-top: 10px; letter-spacing: 2px;">PROTOCOL CLEARANCE GRANTED</p>
+                            
+                            <div style="margin: 60px 0; text-align: center;">
+                                <p style="font-size: 16px; color: var(--text-muted); margin-bottom: 20px;">This digital artifact confirms that operative</p>
+                                <h2 style="font-size: 52px; font-weight: 800; color: #fff; text-shadow: 0 0 20px var(--primary-glow); margin: 0; border-bottom: 2px solid var(--primary); display: inline-block; padding: 0 30px;">
+                                    ${userName}
+                                </h2>
+                            </div>
+
+                            <p style="text-align: center; font-size: 18px; margin-bottom: 10px;">has successfully bypassed all security layers of</p>
+                            <h3 style="text-align: center; font-size: 32px; color: var(--accent); font-weight: 800; margin: 0; margin-bottom: 50px; text-shadow: 0 0 15px var(--accent-glow);">${tier} OPERATIONS TIER</h3>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+                                <div style="text-align: left;">
+                                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 5px;">TIMESTAMP:</div>
+                                    <div style="font-weight: bold; font-size: 14px; color: #fff;">${new Date().toLocaleString()}</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 5px;">AUTHORIZED BY:</div>
+                                    <div style="font-weight: bold; font-size: 14px; color: var(--primary);">FLAGHUNT_AI</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="document.getElementById('certModal').remove()" style="position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 5px 12px; cursor: pointer; font-size: 12px; border-radius: 4px; transition: all 0.3s; font-family: 'Inter', sans-serif;">[ ESCAPE ]</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', certHtml);
+        }
+    </script>
+</body>
+
+</html>

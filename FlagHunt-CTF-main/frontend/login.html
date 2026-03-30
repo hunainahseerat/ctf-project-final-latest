@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlagHunt - Secure Login</title>
+    <!-- CSS includes -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/auth.js"></script>
+    <script src="js/navbar.js"></script>
+</head>
+
+<body>
+
+    <a href="CyberSecurity Awareness.html" id="back-home">
+        <i class="fas fa-arrow-left"></i> ABORT_SEQUENCE // RETURN_HOME
+    </a>
+
+    <canvas id="binaryCanvas"
+        style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; opacity: 0.1;"></canvas>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2>SYSTEM_ACCESS</h2>
+
+            <div id="login-form">
+                <div class="form-group">
+                    <label for="email">IDENTIFICATION_CODE (EMAIL)</label>
+                    <input type="email" id="email" class="form-control-cyber" placeholder="agent @flaghunt.com"
+                        autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">ACCESS_KEY (PASSWORD)</label>
+                    <input type="password" id="password" class="form-control-cyber" placeholder="••••••••">
+                </div>
+
+                <div id="admin-prompt" style="display:none; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label for="adminKey">ADMIN_CLEARANCE_KEY</label>
+                        <input type="password" id="adminKey" class="form-control-cyber" placeholder="KEY_REQUIRED">
+                    </div>
+                </div>
+
+                <button class="cyber-btn-primary" id="mainLoginBtn" onclick="handleLogin()"
+                    style="width: 100%; padding: 14px;">AUTHENTICATE</button>
+            </div>
+
+            <div id="loginStatus" style="margin-top: 20px; text-align: center; font-size: 13px; min-height: 20px;">
+                <span style="color: var(--text-muted); letter-spacing: 1px;">WAITING FOR INPUT...</span>
+            </div>
+
+            <div class="login-footer"
+                style="margin-top: 30px; text-align: center; font-size: 14px; color: var(--text-muted);">
+                Don't have an identity? <a href="signup.html"
+                    style="color: var(--primary); text-decoration: none; font-weight: 600;">Create Account</a><br><br>
+                <a href="#" id="toggleAdmin"
+                    style="font-size: 11px; opacity: 0.5; letter-spacing: 1px; color: var(--text-muted); text-decoration: none;">[
+                    ADMIN_CLEARANCE_PORTAL ]</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/matrix-bg.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/local-app.js"></script>
+    <script>
+        let adminMode = false;
+        const toggleAdmin = document.getElementById('toggleAdmin');
+        const adminPrompt = document.getElementById('admin-prompt');
+        const header = document.querySelector('.glitch-header');
+        const loginBtn = document.getElementById('mainLoginBtn');
+
+        toggleAdmin.onclick = (e) => {
+            e.preventDefault();
+            adminMode = !adminMode;
+            if (adminMode) {
+                adminPrompt.style.display = 'block';
+                toggleAdmin.textContent = '[ REGULAR AGENT ACCESS ]';
+                toggleAdmin.style.color = '#ff2e2e';
+                header.textContent = 'ADMIN CONSOLE';
+                header.setAttribute('data-text', 'ADMIN CONSOLE');
+                loginBtn.textContent = 'INITIALIZE ADMIN UPLINK';
+            } else {
+                adminPrompt.style.display = 'none';
+                toggleAdmin.textContent = '[ ADMIN ACCESS PORTAL ]';
+                toggleAdmin.style.color = 'var(--accent)';
+                header.textContent = 'SYSTEM ACCESS';
+                header.setAttribute('data-text', 'SYSTEM ACCESS');
+                loginBtn.textContent = 'AUTHENTICATE';
+            }
+        };
+
+        // Pass admin mode to handleLogin
+        const originalHandleLogin = handleLogin;
+        window.handleLogin = async function () {
+            let isAuthorizedAdmin = false;
+            if (adminMode) {
+                const key = document.getElementById('adminKey').value.trim().toUpperCase();
+                if (key !== 'FH_OWNER_777') {
+                    const status = document.getElementById('loginStatus');
+                    status.innerHTML = '<span style="color:var(--danger)">INVALID ADMIN KEY. ACCESS DENIED.</span>';
+                    return;
+                }
+                isAuthorizedAdmin = true;
+            }
+            await originalHandleLogin(isAuthorizedAdmin);
+        };
+    </script>
+    <script>
+        // Override handleLogin redirection for this specific page if needed, 
+        // but easier to modify local-app.js to be smart about where it redirects.
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - FlagHunt</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/auth.js"></script>
+    <script src="js/navbar.js"></script>
+</head>
+
+<canvas id="binaryCanvas"
+    style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; opacity: 0.1;"></canvas>
+
+<div class="auth-container">
+    <div class="auth-box">
+        <h2>AGENT_ENLISTMENT</h2>
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="name">FULL_NAME</label>
+                <input type="text" id="name" class="form-control-cyber" placeholder="OPERATIVE NAME" required>
+            </div>
+            <div class="form-group">
+                <label for="email">EMAIL_ADDRESS</label>
+                <input type="email" id="email" class="form-control-cyber" placeholder="agent @flaghunt.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">PRIVATE_KEY (PASSWORD)</label>
+                <input type="password" id="password" class="form-control-cyber" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="cyber-btn-primary"
+                style="width: 100%; padding: 14px; margin-top: 10px;">INITIALIZE_ENLISTMENT</button>
+        </form>
+        <div id="message"
+            style="margin-top: 20px; font-weight: 500; color: var(--accent); text-align: center; font-size: 14px;">
+        </div>
+
+        <div style="margin-top: 30px; text-align: center; font-size: 14px; color: var(--text-muted); line-height: 2;">
+            <a href="login.html"
+                style="color: var(--primary); text-decoration: none; font-weight: 600;">LOG_IN_EXISTING_AGENT</a><br>
+            <a href="CyberSecurity Awareness.html"
+                style="color: var(--text-muted); text-decoration: none; font-size: 12px; opacity: 0.7;">&larr;
+                ABORT_AND_RETURN_TO_BASE</a>
+        </div>
+    </div>
+</div>
+
+<script src="js/matrix-bg.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlagHunt - Stay Safe in the Digital World</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <script src="js/auth.js"></script>
+  <script src="js/navbar.js"></script>
+  <link rel="stylesheet" href="css/theme.css">`n
+  <script src="js/auth.js"></script>`n
+  <script src="js/navbar.js"></script>`n
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div style="display: flex; align-items: center;">
+      <a href="CyberSecurity Awareness.html" class="nav-brand">
+        <i class="fas fa-flag-checkered" style="color:white; font-size: 24px;"></i>
+        FlagHunt
+      </a>
+      <div class="nav-links">
+        <a href="CyberSecurity Awareness.html" class="nav-item">
+          <i class="fas fa-home nav-icon"></i>
+          Home
+        </a>
+
+        <div class="dropdown">
+          <a href="Awareness.html" class="nav-item">
+            <i class="fas fa-book-open nav-icon"></i>
+            Learn <i class="fas fa-caret-down" style="margin-left: 5px; font-size: 12px;"></i>
+          </a>
+          <div class="dropdown-content">
+            <a href="Awareness.html">Awareness</a>
+            <a href="Guides.html">Guides</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a href="SecurityLevels.html" class="nav-item">
+            <i class="fas fa-crosshairs nav-icon"></i>
+            Practice <i class="fas fa-caret-down" style="margin-left: 5px; font-size: 12px;"></i>
+          </a>
+          <div class="dropdown-content">
+            <a href="SecurityLevels.html#level-1">Beginner</a>
+            <a href="SecurityLevels.html#level-2">Intermediate</a>
+            <a href="SecurityLevels.html#level-3">Advanced</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="access-machines-btn">
+        <span style="width: 8px; height: 8px; background: #fff; border-radius: 50%;"></span>
+        Access Machines
+      </button>
+      <i class="fas fa-search search-icon" style="color: var(--text-muted); font-size: 18px; cursor: pointer;"></i>
+      <div style="position: relative;">
+        <i class="fas fa-bell notification-icon"
+          style="color: var(--text-muted); font-size: 18px; cursor: pointer;"></i>
+        <span class="notification-badge">0</span>
+      </div>
+      <a href="#" class="premium-btn">Go Premium</a>
+      <div style="color: var(--accent); font-weight: bold; font-size: 16px;">0 <i class="fas fa-fire"></i></div>
+      <!-- Profile Container (Managed by local-app.js) -->
+      <div class="user-profile-menu"></div>
+    </div>
+  </header>
+
+  <!-- Notifications Panel -->
+  <div class="notifications-panel">
+    <div class="notifications-header">
+      <span>Notifications</span>
+      <span style="background: var(--danger); padding: 2px 8px; border-radius: 10px; font-size: 11px;">22</span>
+    </div>
+    <div class="notifications-list">
+      <div class="notification-item unread" onclick="markNotificationRead(this)">
+        <div class="notification-title">🎉 Welcome to FlagHunt!</div>
+        <div class="notification-text">Start your cybersecurity journey today</div>
+        <div class="notification-time">Just now</div>
+      </div>
+      <div class="notification-item unread" onclick="markNotificationRead(this)">
+        <div class="notification-title">📚 New Guides Available</div>
+        <div class="notification-text">Check out our latest security guides</div>
+        <div class="notification-time">1 hour ago</div>
+      </div>
+      <div class="notification-item" onclick="markNotificationRead(this)">
+        <div class="notification-title">🏆 Challenge of the Week</div>
+        <div class="notification-text">Try the Advanced Binary Exploitation challenge</div>
+        <div class="notification-time">2 days ago</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal">
+    <input type="text" class="search-input" placeholder="Search challenges, guides, levels...">
+    <div class="search-results">
+      <div style="padding: 20px; text-align: center; color: var(--text-muted);">Type to search...</div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay"></div>
+
+  <!-- Access Machines Modal -->
+  <div class="modal" id="machines-modal">
+    <div class="modal-header">🖥️ Deploy Virtual Machine</div>
+    <div class="modal-content">
+      <p id="machine-status">Initializing virtual machine...</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="machine-progress"></div>
+      </div>
+      <p style="font-size: 12px; margin-top: 15px;">Your machine will be ready in a few seconds</p>
+    </div>
+    <button class="modal-close" onclick="closeModal('machines-modal')">Close</button>
+  </div>
+
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <canvas id="binaryCanvas"
+      style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; opacity:0.1;"></canvas>
+    <div class="hero-content">
+      <h1>Stay Safe in the Digital World</h1>
+      <p>The ultimate platform to learn, explore, and test your cybersecurity knowledge with
+        FlagHunt.</p>
+
+      <div class="hero-btn-group" style="display: flex; gap: 15px; justify-content: center;">
+        <a href="SecurityLevels.html" class="cyber-btn-primary" style="padding: 12px 35px; text-decoration: none;">START
+          HACKING</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES SECTION -->
+  <div class="container" style="padding-top: 60px;">
+    <h2
+      style="font-size: 24px; color: white; margin-bottom: 30px; border-left: 5px solid var(--success); padding-left: 15px;">
+      Training Modules</h2>
+    <div class="level-section">
+
+      <!-- Card 1 -->
+      <div class="level-card" onclick="window.location.href='Awareness.html'" style="cursor:pointer;">
+        <div class="card-header">
+          🛡️
+        </div>
+        <div class="card-body">
+          <span class="level-tag">Fundamentals</span>
+          <h3 class="card-title">Security Awareness</h3>
+          <p class="card-desc">Master the basics of digital hygiene and personal security practices.</p>
+          <div style="margin-top: 15px; color: var(--success); font-weight: 600; font-size: 14px;">
+            Go to Awareness <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="level-card" onclick="window.location.href='Guides.html'" style="cursor:pointer;">
+        <div class="card-header">
+          📚
+        </div>
+        <div class="card-body">
+          <span class="level-tag">Knowledge</span>
+          <h3 class="card-title">Exploit Guides</h3>
+          <p class="card-desc">Deep dive into technical vulnerabilities and defense mechanisms.</p>
+          <div style="margin-top: 15px; color: var(--success); font-weight: 600; font-size: 14px;">
+            Read Guides <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 (Beginner) -->
+      <div id="home-card-beginner" class="level-card" onclick="window.location.href='SecurityLevels.html#level-1'"
+        style="cursor:pointer;">
+        <div class="card-header">
+          🏆
+        </div>
+        <div class="card-body">
+          <span class="level-tag">Clearance 1</span>
+          <h3 class="card-title">Beginner Mastery</h3>
+          <p class="card-desc">Phishing defense, malware basics, and password protocol training.</p>
+          <div class="card-status-text"
+            style="margin-top: 15px; color: var(--success); font-weight: 600; font-size: 14px;">
+            Start Hacking <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 (Intermediate) -->
+      <div id="home-card-intermediate" class="level-card"
+        onclick="handleHomeLevelClick(2, 'SecurityLevels.html#level-2')" style="cursor:pointer;">
+        <div class="card-header">
+          🔥
+        </div>
+        <div class="card-body">
+          <span class="level-tag">Clearance 2</span>
+          <h3 class="card-title">Intermediate Path</h3>
+          <p class="card-desc">Advanced networking, cryptography, and server-side exploitation.</p>
+          <div class="card-status-text"
+            style="margin-top: 15px; color: var(--success); font-weight: 600; font-size: 14px;">
+            Continue Training <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 (Advanced) -->
+      <div id="home-card-advanced" class="level-card" onclick="handleHomeLevelClick(3, 'SecurityLevels.html#level-3')"
+        style="cursor:pointer;">
+        <div class="card-header">
+          💀
+        </div>
+        <div class="card-body">
+          <span class="level-tag">Clearance 3</span>
+          <h3 class="card-title">Advanced Operations</h3>
+          <p class="card-desc">Malware analysis, binary exploitation, and forensic investigations.</p>
+          <div class="card-status-text"
+            style="margin-top: 15px; color: var(--success); font-weight: 600; font-size: 14px;">
+            Elite Missions <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4 style="color: #fff;">FlagHunt</h4>
+        <div style="gap: 10px; display: flex; flex-direction: column;">
+          <p style="color: #aeb2b9; font-size: 14px;">Leading the way in interactive cybersecurity education. Join
+            thousands of students mastering the art of digital defense.</p>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4 style="color: #fff;">Training</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li><a href="Awareness.html" style="color: #aeb2b9; text-decoration: none;">Awareness Portal</a></li>
+          <li><a href="Guides.html" style="color: #aeb2b9; text-decoration: none;">Learning Path</a></li>
+          <li><a href="SecurityLevels.html" style="color: #aeb2b9; text-decoration: none;">Certifications</a></li>
+          <li><a href="Dashboard.html" style="color: #aeb2b9; text-decoration: none;">Student Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4 style="color: #fff;">Connect</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li><a href="mailto:flagshunt@gmail.com" style="color: #aeb2b9; text-decoration: none;"><i
+                class="fas fa-envelope" style="margin-right: 8px;"></i> flagshunt@gmail.com</a></li>
+          <li><a href="https://instagram.com/flagshunt" target="_blank"
+              style="color: #aeb2b9; text-decoration: none;"><i class="fab fa-instagram" style="margin-right: 8px;"></i>
+              flagshunt</a></li>
+          <li><a href="https://www.linkedin.com/in/flag-hunt-b7203b3a4/" target="_blank"
+              style="color: #aeb2b9; text-decoration: none;"><i class="fab fa-linkedin" style="margin-right: 8px;"></i>
+              LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 FlagHunt CTF. Built for the Next Generation of Cyber Experts.
+    </div>
+  </footer>
+
+
+  <script src="js/matrix-bg.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/local-app.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/navbar-interactions.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshHomeUI();
+    });
+
+    function refreshHomeUI() {
+      if (typeof levelManager === 'undefined') return;
+      const progress = levelManager.getProgress();
+      const user = APP_STATE.currentUser;
+
+      // Personalized Welcome
+      if (user) {
+        const welcome = document.getElementById('homeWelcome');
+        const nameDisp = document.getElementById('agentNameDisplay');
+        if (welcome && nameDisp) {
+          welcome.style.display = 'block';
+          nameDisp.textContent = user.name.toUpperCase();
+        }
+      }
+
+      // Check Intermediate Card
+      const cardInt = document.getElementById('home-card-intermediate');
+      if (cardInt && !levelManager.isLevelUnlocked(2)) {
+        cardInt.style.opacity = '0.5';
+        cardInt.style.filter = 'grayscale(1)';
+        cardInt.style.pointerEvents = 'auto'; // allow click for alert
+        const status = cardInt.querySelector('.card-status-text');
+        if (status) {
+          status.innerHTML = '<i class="fas fa-lock"></i> LEVEL 1 REQ.';
+          status.style.color = '#ff2e2e';
+        }
+      }
+
+      // Check Advanced Card
+      const cardAdv = document.getElementById('home-card-advanced');
+      if (cardAdv && !levelManager.isLevelUnlocked(3)) {
+        cardAdv.style.opacity = '0.5';
+        cardAdv.style.filter = 'grayscale(1)';
+        cardAdv.style.pointerEvents = 'auto';
+        const status = cardAdv.querySelector('.card-status-text');
+        if (status) {
+          status.innerHTML = '<i class="fas fa-lock"></i> LEVEL 2 REQ.';
+          status.style.color = '#ff2e2e';
+        }
+      }
+
+      // Show Cert Banner if any level complete
+      if (progress.completedLevels && progress.completedLevels.length > 0) {
+        const banner = document.getElementById('home-cert-banner');
+        if (banner) banner.style.display = 'flex';
+      }
+    }
+
+    function handleHomeLevelClick(level, url) {
+      if (!levelManager.isLevelUnlocked(level)) {
+        alert('ACCESS DENIED: Complete the previous level to unlock this tier.');
+        return;
+      }
+      window.location.href = url;
+    }
+  </script>
+</body>
+
+</html>

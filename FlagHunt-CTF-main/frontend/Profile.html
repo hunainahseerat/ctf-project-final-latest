@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Profile | FlagHunt</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/auth.js"></script>
+    <script src="js/navbar.js"></script>
+</head>
+
+<body>
+    <header>
+        <div style="display: flex; align-items: center;">
+            <a href="CyberSecurity Awareness.html" class="nav-brand">
+                <i class="fas fa-flag-checkered"></i> FlagHunt
+            </a>
+        </div>
+        <div class="nav-right">
+            <div class="user-profile-menu"></div>
+        </div>
+    </header>
+
+    <div class="container" style="padding-top: 40px; max-width: 1000px;">
+        <div class="welcome-banner-premium"
+            style="background: linear-gradient(135deg, rgba(0, 245, 255, 0.05) 0%, rgba(157, 78, 221, 0.05) 100%); border: 1px solid var(--primary); padding: 40px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 0 20px var(--primary-glow);">
+            <div style="display: flex; gap: 30px; align-items: center;">
+                <img id="mainAvatar" src=""
+                    style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--primary); object-fit: cover; box-shadow: 0 0 15px var(--primary-glow);"
+                    alt="Agent Avatar">
+                <div>
+                    <h1 id="userName"
+                        style="color: white; margin: 0; font-size: 32px; font-weight: 800; text-shadow: 0 0 10px var(--primary-glow);">
+                        AGENT_NAME
+                    </h1>
+                    <p id="userEmail" style="color: var(--text-muted); margin: 5px 0 15px;">agent@flaghunt.com</p>
+                    <div
+                        style="background: rgba(0, 245, 255, 0.1); color: var(--primary); padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 700; border: 1px solid var(--primary); display: inline-block;">
+                        CLEARANCE LEVEL: <span id="clearanceLevel">1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-layout" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 30px;">
+            <div class="auth-box" style="max-width: 100%; margin: 0; text-align: center; padding: 30px;">
+                <span style="font-size: 32px; font-weight: 800; color: var(--primary); display: block;"
+                    id="modulesCompleted">0/11</span>
+                <span
+                    style="color: var(--text-muted); font-size: 13px; font-weight: 600; text-transform: uppercase;">Modules
+                    Completed</span>
+            </div>
+            <div class="auth-box" style="max-width: 100%; margin: 0; text-align: center; padding: 30px;">
+                <span style="font-size: 32px; font-weight: 800; color: var(--primary); display: block;"
+                    id="totalScore">0</span>
+                <span
+                    style="color: var(--text-muted); font-size: 13px; font-weight: 600; text-transform: uppercase;">Total
+                    XP</span>
+            </div>
+            <div class="auth-box" style="max-width: 100%; margin: 0; text-align: center; padding: 30px;">
+                <span style="font-size: 32px; font-weight: 800; color: var(--primary); display: block;"
+                    id="certsEarned">0</span>
+                <span
+                    style="color: var(--text-muted); font-size: 13px; font-weight: 600; text-transform: uppercase;">Certifications</span>
+            </div>
+        </div>
+
+        <div class="auth-box"
+            style="max-width: 100%; margin: 0; padding: 40px; border: 1px solid var(--border); background: var(--bg-card); position: relative; overflow: hidden;">
+            <div style="position: absolute; top:0; left:0; width: 4px; height: 100%; background: var(--primary);"></div>
+            <h3
+                style="color: white; margin-bottom: 25px; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-terminal" style="color: var(--primary);"></i> MISSION LOGS
+            </h3>
+            <div id="activityHistory">
+                <!-- Activity will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/local-app.js"></script>
+    <script src="js/levels.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = APP_STATE.currentUser;
+            if (!user) {
+                window.location.href = 'Login.html';
+                return;
+            }
+
+            const progress = levelManager.getProgress();
+
+            // Populate Details
+            document.getElementById('mainAvatar').src = user.avatar || 'https://ui-avatars.com/api/?name=' + user.name;
+            document.getElementById('userName').textContent = user.name.toUpperCase();
+            document.getElementById('userEmail').textContent = user.email;
+
+            const clearance = progress.unlockedLevels ? Math.max(...progress.unlockedLevels) : 1;
+            document.getElementById('clearanceLevel').textContent = clearance;
+
+            document.getElementById('modulesCompleted').textContent = (progress.completedQuizzes?.length || 0) + "/11";
+            document.getElementById('totalScore').textContent = user.stats?.score || 0;
+            document.getElementById('certsEarned').textContent = progress.completedLevels?.length || 0;
+
+            // Activity History
+            const historyContainer = document.getElementById('activityHistory');
+            const history = user.history || [];
+
+            if (history.length === 0) {
+                historyContainer.innerHTML = '<p style="color: var(--text-muted); font-style: italic;">No activities recorded yet.</p>';
+            } else {
+                historyContainer.innerHTML = history.map(item => `
+                    <div class="history-item">
+                        <div>
+                            <div style="color: var(--accent); font-weight: bold; font-size: 14px;">${item.action.toUpperCase()}</div>
+                            <div style="color: white; font-size: 12px; margin-top: 4px;">${item.details}</div>
+                        </div>
+                        <div style="color: var(--text-muted); font-size: 11px; text-align: right;">
+                            <div>${new Date(item.timestamp).toLocaleDateString()}</div>
+                            <div>${new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+
+</html>

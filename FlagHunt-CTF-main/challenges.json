@@ -1,0 +1,171 @@
+{
+  "gameTitle": "FlagHunt CTF - Unified Arena",
+  "gameVersion": "3.0",
+  "categories": [
+    {
+      "name": "Forensics",
+      "id": "forensics",
+      "levelRange": [
+        1,
+        9
+      ]
+    },
+    {
+      "name": "Binary Exploitation",
+      "id": "binary",
+      "levelRange": [
+        101,
+        112
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "category": "forensics",
+      "title": "LEVEL 1 — MEMORY FORENSICS",
+      "flag": "flag{volatility_finds_all}",
+      "points": 100
+    },
+    {
+      "id": 2,
+      "category": "forensics",
+      "title": "LEVEL 2 — DISK FORENSICS",
+      "flag": "flag{deleted_but_not_gone}",
+      "points": 150
+    },
+    {
+      "id": 3,
+      "category": "forensics",
+      "title": "LEVEL 3 — NETWORK FORENSICS",
+      "flag": "flag{dns_tunnel_detected}",
+      "points": 200
+    },
+    {
+      "id": 4,
+      "category": "forensics",
+      "title": "LEVEL 4 — STEGANOGRAPHY",
+      "flag": "flag{LSB_steghide_pass}",
+      "points": 175
+    },
+    {
+      "id": 5,
+      "category": "forensics",
+      "title": "LEVEL 5 — MOBILE FORENSICS",
+      "flag": "flag{sms_backup_decrypt}",
+      "points": 250
+    },
+    {
+      "id": 6,
+      "category": "forensics",
+      "title": "LEVEL 6 — MALWARE ANALYSIS",
+      "flag": "flag{xor_encryption_key}",
+      "points": 300
+    },
+    {
+      "id": 7,
+      "category": "forensics",
+      "title": "LEVEL 7 — LOG ANALYSIS",
+      "flag": "flag{brute_force_detected}",
+      "points": 200
+    },
+    {
+      "id": 8,
+      "category": "forensics",
+      "title": "LEVEL 8 — CLOUD FORENSICS",
+      "flag": "flag{s3_bucket_misconfig}",
+      "points": 350
+    },
+    {
+      "id": 9,
+      "category": "forensics",
+      "title": "LEVEL 9 — KERNEL FORENSICS",
+      "flag": "flag{ssdt_hook_uncovered}",
+      "points": 400
+    },
+    {
+      "id": 101,
+      "category": "binary",
+      "title": "STACK BUFFER OVERFLOW",
+      "flag": "flag{buffer_overflow_triggered}",
+      "points": 150
+    },
+    {
+      "id": 102,
+      "category": "binary",
+      "title": "RETURN ADDRESS CONTROL",
+      "flag": "flag{return_address_controlled}",
+      "points": 200
+    },
+    {
+      "id": 103,
+      "category": "binary",
+      "title": "SHELLCODE INJECTION",
+      "flag": "flag{shell_spawned_successfully}",
+      "points": 250
+    },
+    {
+      "id": 104,
+      "category": "binary",
+      "title": "ROP CHAIN CONSTRUCTION",
+      "flag": "flag{rop_chain_executed}",
+      "points": 300
+    },
+    {
+      "id": 105,
+      "category": "binary",
+      "title": "FORMAT STRING EXPLOIT",
+      "flag": "flag{format_string_leak}",
+      "points": 250
+    },
+    {
+      "id": 106,
+      "category": "binary",
+      "title": "HEAP METADATA CORRUPTION",
+      "flag": "flag{heap_metadata_corrupted}",
+      "points": 350
+    },
+    {
+      "id": 107,
+      "category": "binary",
+      "title": "USE-AFTER-FREE",
+      "flag": "flag{use_after_free_exploited}",
+      "points": 400
+    },
+    {
+      "id": 108,
+      "category": "binary",
+      "title": "INTEGER OVERFLOW",
+      "flag": "flag{integer_overflow_triggered}",
+      "points": 250
+    },
+    {
+      "id": 109,
+      "category": "binary",
+      "title": "ASLR BYPASS",
+      "flag": "flag{aslr_bypassed_successfully}",
+      "points": 450
+    },
+    {
+      "id": 110,
+      "category": "binary",
+      "title": "STACK CANARY BYPASS",
+      "flag": "flag{stack_canary_bypassed}",
+      "points": 400
+    },
+    {
+      "id": 111,
+      "category": "binary",
+      "title": "RETURN-TO-LIBC",
+      "flag": "flag{ret2libc_success}",
+      "points": 350
+    },
+    {
+      "id": 112,
+      "category": "binary",
+      "title": "FULL CHAIN EXPLOIT",
+      "flag": "flag{full_pwn_complete_congratulations}",
+      "points": 500
+    }
+  ]
+}

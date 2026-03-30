@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guides - FlagHunt</title>
+    <!-- CSS includes -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div style="display: flex; align-items: center;">
+            <a href="CyberSecurity Awareness.html" class="nav-brand">
+                <i class="fas fa-flag-checkered"></i>
+                FlagHunt
+            </a>
+            <div class="nav-links">
+                <a href="Dashboard.html" class="nav-item">
+                    <i class="fas fa-chart-line nav-icon"></i>
+                    Dashboard
+                </a>
+                <div class="dropdown">
+                    <a href="Awareness.html" class="nav-item">
+                        <i class="fas fa-book-open nav-icon"></i>
+                        Learn <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="Awareness.html">Awareness</a>
+                        <a href="Guides.html">Guides</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <a href="SecurityLevels.html" class="nav-item">
+                        <i class="fas fa-crosshairs nav-icon"></i>
+                        Practice <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="SecurityLevels.html#level-1">Beginner</a>
+                        <a href="SecurityLevels.html#level-2">Intermediate</a>
+                        <a href="SecurityLevels.html#level-3">Advanced</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <button class="access-machines-btn">
+                <span class="status-dot"></span>
+                Access Machines
+            </button>
+            <i class="fas fa-search search-icon"></i>
+            <div class="notification-wrapper">
+                <i class="fas fa-bell notification-icon"></i>
+                <span class="notification-badge">0</span>
+            </div>
+            <a href="#" class="premium-btn">Go Premium</a>
+            <div class="streak-count">0 <i class="fas fa-fire"></i></div>
+            <div class="user-profile-menu"></div>
+        </div>
+    </header>
+
+    <!-- CONTENT CONTAINER -->
+    <div class="container" style="padding-top: 100px;">
+
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h1 style="font-size: 36px; margin-bottom: 10px;">Cyber Security Guides</h1>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                Explore our in-depth guides to master different areas of digital safety and hacking defense.
+            </p>
+        </div>
+
+        <div class="level-section">
+
+            <!-- System Security -->
+            <div class="level-card" onclick="openGuideModal('system')" style="cursor:pointer;">
+                <div class="card-header">🖥️</div>
+                <div class="card-body">
+                    <span class="level-tag">Hardening</span>
+                    <h3 class="card-title">System Security</h3>
+                    <p class="card-desc">Learn how to harden your operating system and protect your local environment.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span style="font-size: 0.8rem; color: #777;">Read Guide</span>
+                    <button class="btn-primary-sm">View</button>
+                </div>
+            </div>
+
+            <!-- Virus Detection -->
+            <div class="level-card" onclick="openGuideModal('virus')" style="cursor:pointer;">
+                <div class="card-header">🦠</div>
+                <div class="card-body">
+                    <span class="level-tag">Malware</span>
+                    <h3 class="card-title">Virus Detection</h3>
+                    <p class="card-desc">Identify common malware signatures and learn how to use scanning tools
+                        effectively.</p>
+                </div>
+                <div class="card-footer">
+                    <span style="font-size: 0.8rem; color: #777;">Read Guide</span>
+                    <button class="btn-primary-sm">View</button>
+                </div>
+            </div>
+
+            <!-- Phishing Attacks -->
+            <div class="level-card" onclick="openGuideModal('phishing')" style="cursor:pointer;">
+                <div class="card-header">🎣</div>
+                <div class="card-body">
+                    <span class="level-tag">Social Eng</span>
+                    <h3 class="card-title">Phishing Attacks</h3>
+                    <p class="card-desc">Master the art of spotting social engineering and malicious email campaigns.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span style="font-size: 0.8rem; color: #777;">Read Guide</span>
+                    <button class="btn-primary-sm">View</button>
+                </div>
+            </div>
+
+            <!-- Password Safety -->
+            <div class="level-card" onclick="openGuideModal('password')" style="cursor:pointer;">
+                <div class="card-header">🔑</div>
+                <div class="card-body">
+                    <span class="level-tag">Credentials</span>
+                    <h3 class="card-title">Password Safety</h3>
+                    <p class="card-desc">Best practices for credential management and using password managers.</p>
+                </div>
+                <div class="card-footer">
+                    <span style="font-size: 0.8rem; color: #777;">Read Guide</span>
+                    <button class="btn-primary-sm">View</button>
+                </div>
+            </div>
+
+            <!-- Network Security (Advanced) -->
+            <div class="level-card" onclick="openGuideModal('network')" style="cursor:pointer;" data-tier="advanced">
+                <div class="card-header">🌐</div>
+                <div class="card-body">
+                    <span class="level-tag">Networking</span>
+                    <h3 class="card-title">Network Security</h3>
+                    <p class="card-desc">Securing your home Wi-Fi and understanding how VPNs protect your traffic.</p>
+                </div>
+                <div class="card-footer">
+                    <span style="font-size: 0.8rem; color: #777;">Read Guide</span>
+                    <button class="btn-primary-sm">View</button>
+                </div>
+            </div>
+
+            <!-- Social Media Security (Intermediate) -->
+            <div class="level-card" onclick="openGuideModal('social')" style="cursor:pointer;" data-tier="intermediate">
+                <div class="card-header">📱</div>
+                <div class="card-body">
+                    <span class="level-tag">Privacy</span>
+                    <h3 class="card-title">Social Media Safety</h3>
+                    <p class="card-desc">Managing privacy settings and protecting your digital identity on platforms.
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <span style="font-size: 0.8rem; color: #777;">Read Guide</span>
+                    <button class="btn-primary-sm">View</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- GUIDE MODAL -->
+    <div class="modal" id="guide-modal" style="max-width: 800px;">
+        <div class="modal-header" style="justify-content: flex-start; gap: 15px; text-align: left;">
+            <span id="guide-modal-icon"></span>
+            <span id="guide-modal-title">Guide Title</span>
+            <button type="button" class="btn-close btn-close-white ms-auto"
+                onclick="closeModal('guide-modal')"></button>
+        </div>
+        <div class="modal-body p-4" style="background: var(--bg-card); color: var(--text);">
+            <div id="guide-modal-content" class="mb-4"></div>
+
+            <h5 class="mb-3" style="color: var(--primary);"><i class="fas fa-external-link-alt me-2"></i> Professional
+                Resources</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <a id="guide-link-youtube" target="_blank" class="btn-action w-100"
+                        style="justify-content: center;">
+                        <i class="fab fa-youtube" style="color: #ff0000;"></i> Video Tutorial
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a id="guide-link-blog" target="_blank" class="btn-action w-100" style="justify-content: center;">
+                        <i class="fas fa-blog" style="color: var(--accent);"></i> Industry Blog
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a id="guide-link-paper" target="_blank" class="btn-action w-100" style="justify-content: center;">
+                        <i class="fas fa-file-pdf" style="color: var(--danger);"></i> Research Paper
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer" style="border-top: 1px solid var(--border); background: var(--bg-dark);">
+            <button class="cyber-btn-primary" onclick="closeModal('guide-modal')" style="padding: 10px 30px;">CLOSE
+                GUIDE</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay"></div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>FlagHunt</h4>
+                <p>Leading the way in interactive cybersecurity education. Join thousands of students mastering the art
+                    of digital defense.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Training</h4>
+                <ul>
+                    <li><a href="Awareness.html">Awareness Portal</a></li>
+                    <li><a href="Guides.html">Learning Path</a></li>
+                    <li><a href="SecurityLevels.html">Practice Modules</a></li>
+                    <li><a href="Dashboard.html">Student Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="mailto:flagshunt@gmail.com"><i class="fas fa-envelope"></i> flagshunt@gmail.com</a>
+                    </li>
+                    <li><a href="https://instagram.com/flagshunt" target="_blank"><i class="fab fa-instagram"></i>
+                            flagshunt</a></li>
+                    <li><a href="https://www.linkedin.com/in/flag-hunt-b7203b3a4/" target="_blank"><i
+                                class="fab fa-linkedin"></i> LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 FlagHunt CTF. Built for the Next Generation of Cyber Experts.
+        </div>
+    </footer>
+
+    <script src="js/matrix-bg.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/local-app.js"></script>
+    <script>
+        const guideData = {
+            'system': {
+                title: 'System Security & Hardening',
+                icon: '🖥️',
+                content: 'System hardening is the process of securing a system by reducing its surface of vulnerability. This guide covers OS-level security measures including patching, service management, and firewall configuration.',
+                youtube: 'https://www.youtube.com/results?search_query=system+hardening+basics',
+                blog: 'https://www.sans.org/blog/what-is-system-hardening/',
+                paper: 'https://csrc.nist.gov/publications/detail/sp/800-123/final'
+            },
+            'virus': {
+                title: 'Virus Detection & Malware Analysis',
+                icon: '🦠',
+                content: 'Learn the techniques used by security professionals to detect and analyze malicious software. We explore signature-based detection, heuristic analysis, and behavioral monitoring.',
+                youtube: 'https://www.youtube.com/results?search_query=malware+analysis+for+beginners',
+                blog: 'https://krebsonsecurity.com/category/malware/',
+                paper: 'https://www.av-test.org/en/news/technical-reports/'
+            },
+            'phishing': {
+                title: 'Phishing Defense & Social Engineering',
+                icon: '🎣',
+                content: 'Phishing remains the most common entry point for cyber attacks. This guide teaches you how to identify deceptive communication and protect organization users from social engineering.',
+                youtube: 'https://www.youtube.com/results?search_query=social+engineering+101',
+                blog: 'https://www.knowbe4.com/blog',
+                paper: 'https://apwg.org/trendsreports/'
+            },
+            'password': {
+                title: 'Credential Management & Password Safety',
+                icon: '🔑',
+                content: 'Strong credentials are your first line of defense. Learn why "Password123" is dead and how to implement MFA, salt/hash storage, and secure credential managers.',
+                youtube: 'https://www.youtube.com/results?search_query=password+manager+review',
+                blog: 'https://blog.lastpass.com/',
+                paper: 'https://pages.nist.gov/800-63-3/sp800-63b.html'
+            },
+            'network': {
+                title: 'Network Security & Traffic Analysis',
+                icon: '🌐',
+                content: 'Master the art of packet sniffing and network boundary defense. Explore tools like Wireshark and Nmap to visualize traffic patterns and secure Wi-Fi networks.',
+                youtube: 'https://www.youtube.com/results?search_query=nmap+tutorial+for+beginners',
+                blog: 'https://owasp.org/www-project-network-security-top-10/',
+                paper: 'https://www.giac.org/paper/gsec/1510/tcpip-security-primer/102796'
+            },
+            'social': {
+                title: 'Social Media Security & Privacy',
+                icon: '📱',
+                content: 'Your digital footprint is larger than you think. Learn how to audit your social media accounts, manage OSINT risks, and configure privacy settings to prevent profiling.',
+                youtube: 'https://www.youtube.com/results?search_query=osint+social+media+tips',
+                blog: 'https://www.eff.org/deeplinks',
+                paper: 'https://en.wikipedia.org/wiki/Privacy_in_social_networks'
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyGuideLocking();
+        });
+
+        function applyGuideLocking() {
+            const basicCompleted = localStorage.getItem('basicCompleted') === 'true';
+            if (!basicCompleted) {
+                document.querySelectorAll('[data-tier="intermediate"], [data-tier="advanced"]').forEach(card => {
+                    card.classList.add('locked');
+                    card.removeAttribute('onclick');
+
+                    if (!card.querySelector('.section-lock-overlay')) {
+                        const overlay = document.createElement('div');
+                        overlay.className = 'section-lock-overlay';
+                        overlay.style.borderRadius = '8px';
+                        overlay.innerHTML = `
+                            <div class="lock-message" style="padding: 20px; border:none; background:transparent; box-shadow:none;">
+                                <i class="fas fa-lock pulse-icon" style="font-size: 1.5rem;"></i>
+                                <div style="font-size:0.9rem; margin-top:5px;">Level 1 Required</div>
+                            </div>
+                        `;
+                        card.style.position = 'relative';
+                        card.appendChild(overlay);
+                    }
+                });
+            }
+        }
+
+        function openGuideModal(guideId) {
+            const data = guideData[guideId];
+            if (!data) return;
+
+            document.getElementById('guide-modal-title').textContent = data.title;
+            document.getElementById('guide-modal-icon').textContent = data.icon;
+            document.getElementById('guide-modal-content').textContent = data.content;
+
+            document.getElementById('guide-link-youtube').href = data.youtube;
+            document.getElementById('guide-link-blog').href = data.blog;
+            document.getElementById('guide-link-paper').href = data.paper;
+
+            document.getElementById('guide-modal').classList.add('active');
+            document.querySelector('.modal-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.querySelector('.modal-overlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "1772179495110",
+      "name": "Hunainah Seerat",
+      "email": "hunainahseerat3344@gmail.com",
+      "password": "$2b$10$VMT7tHL6knU3JAReo5tcguFw.TQkvHcomR/W35e9P98Uroc6fkWzq",
+      "progress": {
+        "unlockedLevels": [
+          1
+        ],
+        "completedQuizzes": [],
+        "score": 0
+      }
+    }
+  ],
+  "progress": {}
+}
